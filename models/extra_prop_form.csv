@@ -9553,7 +9553,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0036914,Greg Rousseau,LB,BUF,tackles,1.5384,12
 00-0036916,Milton Williams,DT,NE,tackles,1.1369,12
 00-0036920,Marlon Tuipulotu,DT,KC,tackles,0.4595,2
-00-0036922,Patrick Johnson,DE,LV,tackles,0.6464,12
+00-0036922,Patrick Johnson,LB,LV,tackles,0.6464,12
 00-0036927,Pete Werner,LB,NO,tackles,3.0303,12
 00-0036932,Micah Parsons,LB,GB,tackles,1.2027,12
 00-0036933,Zaven Collins,LB,ARI,tackles,1.3281,12
@@ -10723,7 +10723,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0036914,Greg Rousseau,LB,BUF,assists,1.0621,12
 00-0036916,Milton Williams,DT,NE,assists,0.878,12
 00-0036920,Marlon Tuipulotu,DT,KC,assists,1.4595,2
-00-0036922,Patrick Johnson,DE,LV,assists,0.5338,12
+00-0036922,Patrick Johnson,LB,LV,assists,0.5338,12
 00-0036927,Pete Werner,LB,NO,assists,4.4643,12
 00-0036932,Micah Parsons,LB,GB,assists,1.3191,12
 00-0036933,Zaven Collins,LB,ARI,assists,1.493,12
@@ -11893,7 +11893,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0036914,Greg Rousseau,LB,BUF,tackles_and_assists,2.6005,12
 00-0036916,Milton Williams,DT,NE,tackles_and_assists,2.0148,12
 00-0036920,Marlon Tuipulotu,DT,KC,tackles_and_assists,1.9189,2
-00-0036922,Patrick Johnson,DE,LV,tackles_and_assists,1.1803,12
+00-0036922,Patrick Johnson,LB,LV,tackles_and_assists,1.1803,12
 00-0036927,Pete Werner,LB,NO,tackles_and_assists,7.4947,12
 00-0036932,Micah Parsons,LB,GB,tackles_and_assists,2.5218,12
 00-0036933,Zaven Collins,LB,ARI,tackles_and_assists,2.8211,12
@@ -13063,7 +13063,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0036914,Greg Rousseau,LB,BUF,sacks,0.9269,12
 00-0036916,Milton Williams,DT,NE,sacks,0.2943,12
 00-0036920,Marlon Tuipulotu,DT,KC,sacks,0.0,2
-00-0036922,Patrick Johnson,DE,LV,sacks,0.0333,12
+00-0036922,Patrick Johnson,LB,LV,sacks,0.0333,12
 00-0036927,Pete Werner,LB,NO,sacks,0.1706,12
 00-0036932,Micah Parsons,LB,GB,sacks,0.9469,12
 00-0036933,Zaven Collins,LB,ARI,sacks,0.3158,12
@@ -14233,7 +14233,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0036914,Greg Rousseau,LB,BUF,defensive_ints,0.0,12
 00-0036916,Milton Williams,DT,NE,defensive_ints,0.0,12
 00-0036920,Marlon Tuipulotu,DT,KC,defensive_ints,0.0,2
-00-0036922,Patrick Johnson,DE,LV,defensive_ints,0.0,12
+00-0036922,Patrick Johnson,LB,LV,defensive_ints,0.0,12
 00-0036927,Pete Werner,LB,NO,defensive_ints,0.0,12
 00-0036932,Micah Parsons,LB,GB,defensive_ints,0.0,12
 00-0036933,Zaven Collins,LB,ARI,defensive_ints,0.0,12
