@@ -1,0 +1,128 @@
+{
+  "games": 2396,
+  "seasons": "2018-2026",
+  "winner_acc": {
+    "market": 0.666,
+    "elo": 0.636
+  },
+  "log_loss": {
+    "market": 0.6088,
+    "elo": 0.6374,
+    "blend_10pct_elo": 0.6095,
+    "blend_20pct_elo": 0.6107,
+    "blend_30pct_elo": 0.6123
+  },
+  "favorite_calibration": {
+    "(0.5, 0.6]": {
+      "n": 749,
+      "market": 0.556,
+      "won": 0.558
+    },
+    "(0.6, 0.7]": {
+      "n": 785,
+      "market": 0.647,
+      "won": 0.627
+    },
+    "(0.7, 0.8]": {
+      "n": 617,
+      "market": 0.749,
+      "won": 0.773
+    },
+    "(0.8, 0.9]": {
+      "n": 218,
+      "market": 0.845,
+      "won": 0.844
+    },
+    "(0.9, 1.0]": {
+      "n": 17,
+      "market": 0.913,
+      "won": 0.941
+    }
+  },
+  "elo_ats_hit_by_edge": {
+    "0+": [
+      2337,
+      0.493
+    ],
+    "2+": [
+      1209,
+      0.51
+    ],
+    "3+": [
+      817,
+      0.519
+    ],
+    "4+": [
+      511,
+      0.532
+    ],
+    "5+": [
+      284,
+      0.549
+    ]
+  },
+  "elo_ats_edge4_by_season": {
+    "2018": 0.527,
+    "2019": 0.615,
+    "2020": 0.569,
+    "2021": 0.547,
+    "2022": 0.547,
+    "2023": 0.447,
+    "2024": 0.559,
+    "2025": 0.426,
+    "2026": 0.514
+  },
+  "home_cover_rate": 0.485,
+  "ats_break_even_at_minus_110": 0.524,
+  "epa_model": {
+    "games": 2396,
+    "winner_acc": {
+      "market": 0.666,
+      "epa_model": 0.643,
+      "elo": 0.634,
+      "epa_model_plus_market": 0.665
+    },
+    "log_loss": {
+      "market": 0.6088,
+      "epa_model": 0.632,
+      "elo": 0.6356,
+      "epa_model_plus_market": 0.6113
+    },
+    "margin_mae": {
+      "market": 9.8,
+      "epa_model": 10.19,
+      "elo": 10.21
+    },
+    "ats_hit_by_edge": {
+      "0+": [
+        2337,
+        0.496
+      ],
+      "3+": [
+        766,
+        0.508
+      ],
+      "4+": [
+        456,
+        0.511
+      ],
+      "5+": [
+        272,
+        0.544
+      ]
+    },
+    "ats_edge4_by_season": {
+      "2018": 0.571,
+      "2019": 0.552,
+      "2020": 0.5,
+      "2021": 0.529,
+      "2022": 0.462,
+      "2023": 0.488,
+      "2024": 0.574,
+      "2025": 0.389,
+      "2026": 0.391
+    },
+    "verdict": "No edge. Adding the market spread as a feature leaves almost nothing for team stats."
+  },
+  "verdict": "Market favorite is the best 'who wins' pick (about 2 of 3). No free model beats the closing spread or moneyline in a stable way, so use models/game_lines.py fair chances to judge prices, not to find picks the market missed."
+}
