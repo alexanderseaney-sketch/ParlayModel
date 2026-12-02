@@ -218,11 +218,15 @@ def line_move_check(c: pd.DataFrame, pulled_at) -> pd.DataFrame:
     Underdog has already cut since then (models/line_moves.py), held back from Picks.
     moved_your_way: an Under whose line was raised 10%+ since then. workload_flux: a catch
     prop for a player whose last game was disrupted (models/role_flux.py; flux_kind says
-    how). pick_rules counts both as proven from 55%."""
+    how; retired from the proven rule 2026-12-02). line_jump: an Under whose line is 30%+
+    above the player's previous-game line (models/line_jump.py, last_line); pick_rules
+    counts it as proven when the model is on the Under."""
+    import line_jump
     import line_moves
     import role_flux
     c = c.copy()
     c["open_line"], c["moved_to_under"], c["moved_your_way"] = np.nan, False, False
+    c["last_line"], c["line_jump"] = np.nan, False
     c["workload_flux"], c["flux_kind"] = False, None
     snaps = load_csv_if_exists("snap_counts.csv")
     if snaps is not None and not c.empty:
@@ -241,6 +245,11 @@ def line_move_check(c: pd.DataFrame, pulled_at) -> pd.DataFrame:
     under = ~c["choice"].astype(str).str.lower().isin(["over", "higher"])
     c["moved_to_under"] = line_moves.moved_to_under(c["stat_name"], c["line"], c["open_line"], under)
     c["moved_your_way"] = line_moves.moved_your_way(c["stat_name"], c["line"], c["open_line"], under)
+    wk = line_jump.current_week(schedules, now.tz_convert("US/Eastern").tz_localize(None))
+    if wk is not None and "team" in c.columns:
+        keys = c[["_k", "stat_name", "team"]].assign(season=wk[0], week=wk[1])
+        c["last_line"] = line_jump.previous_lines(keys, history, schedules, normalize_name).to_numpy()
+        c["line_jump"] = line_jump.line_jumped(c["stat_name"], c["line"], c["last_line"], under)
     return c
 
 

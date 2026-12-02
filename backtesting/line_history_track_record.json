@@ -671,9 +671,9 @@
       {
         "week": "2026-wk4",
         "new_rule": {
-          "n": 129,
-          "accuracy": 0.6511627906976745,
-          "champions_value": 1.1396063828699896
+          "n": 108,
+          "accuracy": 0.6481481481481481,
+          "champions_value": 1.1177358248993805
         },
         "old_rule": {
           "n": 0,
@@ -690,15 +690,20 @@
           "accuracy": 0.4,
           "champions_value": 0.7038646020602151
         },
+        "line_jump": {
+          "n": 0,
+          "accuracy": null,
+          "champions_value": null
+        },
         "workload_flux": {
           "n": 10,
           "accuracy": 0.7,
           "champions_value": 1.350165809138112
         },
         "priced_out": {
-          "n": 3,
-          "accuracy": 0.3333333333333333,
-          "champions_value": 0.4929548188187676
+          "n": 2,
+          "accuracy": 0.5,
+          "champions_value": 0.7394322282281515
         },
         "flat_lean": {
           "n": 11,
@@ -706,9 +711,9 @@
           "champions_value": 1.1912602065816016
         },
         "before_prices": {
-          "n": 121,
-          "accuracy": 0.6446280991735537,
-          "champions_value": 1.1176050955631354
+          "n": 110,
+          "accuracy": 0.6454545454545455,
+          "champions_value": 1.110530042105643
         },
         "tackle_cap": {
           "n": 0,
@@ -719,9 +724,9 @@
       {
         "week": "2026-wk5",
         "new_rule": {
-          "n": 217,
-          "accuracy": 0.5714285714285714,
-          "champions_value": 1.021997737597726
+          "n": 203,
+          "accuracy": 0.5812807881773399,
+          "champions_value": 1.01391249602401
         },
         "old_rule": {
           "n": 139,
@@ -734,19 +739,24 @@
           "champions_value": 0.9760118106337536
         },
         "moved_your_way": {
-          "n": 40,
-          "accuracy": 0.55,
-          "champions_value": 0.9444140737749425
+          "n": 32,
+          "accuracy": 0.53125,
+          "champions_value": 0.8962105804157656
+        },
+        "line_jump": {
+          "n": 47,
+          "accuracy": 0.6808510638297872,
+          "champions_value": 1.1666022065608703
         },
         "workload_flux": {
-          "n": 18,
-          "accuracy": 0.7222222222222222,
-          "champions_value": 1.332225997693758
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "champions_value": 1.29607108358084
         },
         "priced_out": {
-          "n": 9,
-          "accuracy": 0.7777777777777778,
-          "champions_value": 1.0940685008382773
+          "n": 13,
+          "accuracy": 0.6923076923076923,
+          "champions_value": 0.9806296931321736
         },
         "flat_lean": {
           "n": 43,
@@ -754,22 +764,22 @@
           "champions_value": 1.0883606538536228
         },
         "before_prices": {
-          "n": 189,
-          "accuracy": 0.5714285714285714,
-          "champions_value": 0.9971019009540953
+          "n": 216,
+          "accuracy": 0.5879629629629629,
+          "champions_value": 1.0119093643684829
         },
         "tackle_cap": {
-          "n": 6,
-          "accuracy": 0.3333333333333333,
-          "champions_value": 0.6052736382964615
+          "n": 7,
+          "accuracy": 0.42857142857142855,
+          "champions_value": 0.7862317363438572
         }
       },
       {
         "week": "2026-wk6",
         "new_rule": {
-          "n": 234,
-          "accuracy": 0.6025641025641025,
-          "champions_value": 1.0674339755845481
+          "n": 235,
+          "accuracy": 0.6,
+          "champions_value": 1.0430186026135126
         },
         "old_rule": {
           "n": 113,
@@ -782,9 +792,14 @@
           "champions_value": 1.0500263949336703
         },
         "moved_your_way": {
-          "n": 71,
-          "accuracy": 0.6338028169014085,
-          "champions_value": 1.145977520468065
+          "n": 57,
+          "accuracy": 0.631578947368421,
+          "champions_value": 1.1551820403251307
+        },
+        "line_jump": {
+          "n": 54,
+          "accuracy": 0.5370370370370371,
+          "champions_value": 0.8917106277123327
         },
         "workload_flux": {
           "n": 22,
@@ -793,18 +808,18 @@
         },
         "priced_out": {
           "n": 22,
-          "accuracy": 0.7272727272727273,
-          "champions_value": 0.9981058730858708
+          "accuracy": 0.7727272727272727,
+          "champions_value": 1.0542652828247177
         },
         "flat_lean": {
           "n": 31,
-          "accuracy": 0.4838709677419355,
-          "champions_value": 0.9057969312717249
+          "accuracy": 0.41935483870967744,
+          "champions_value": 0.7850240071021617
         },
         "before_prices": {
-          "n": 226,
-          "accuracy": 0.6283185840707964,
-          "champions_value": 1.078277456047069
+          "n": 257,
+          "accuracy": 0.6147859922178989,
+          "champions_value": 1.044000455647824
         },
         "tackle_cap": {
           "n": 1,
@@ -815,9 +830,9 @@
       {
         "week": "2026-wk7",
         "new_rule": {
-          "n": 224,
-          "accuracy": 0.625,
-          "champions_value": 1.0914496192730148
+          "n": 213,
+          "accuracy": 0.6056338028169014,
+          "champions_value": 1.0300370207284526
         },
         "old_rule": {
           "n": 118,
@@ -830,42 +845,47 @@
           "champions_value": 1.0608552329036796
         },
         "moved_your_way": {
-          "n": 67,
-          "accuracy": 0.6119402985074627,
-          "champions_value": 1.0304400786930856
+          "n": 48,
+          "accuracy": 0.625,
+          "champions_value": 1.0483089817918096
+        },
+        "line_jump": {
+          "n": 49,
+          "accuracy": 0.5714285714285714,
+          "champions_value": 0.9703734743991239
         },
         "workload_flux": {
-          "n": 19,
-          "accuracy": 0.42105263157894735,
-          "champions_value": 0.7556888994683439
+          "n": 18,
+          "accuracy": 0.4444444444444444,
+          "champions_value": 0.7976716161054741
         },
         "priced_out": {
-          "n": 21,
-          "accuracy": 0.6190476190476191,
-          "champions_value": 0.8691337221488217
+          "n": 25,
+          "accuracy": 0.6,
+          "champions_value": 0.8438887303424067
         },
         "flat_lean": {
-          "n": 42,
-          "accuracy": 0.7619047619047619,
-          "champions_value": 1.4262707235262715
+          "n": 39,
+          "accuracy": 0.7692307692307693,
+          "champions_value": 1.4399848650986395
         },
         "before_prices": {
-          "n": 205,
-          "accuracy": 0.5951219512195122,
-          "champions_value": 0.9967131061776782
+          "n": 238,
+          "accuracy": 0.6050420168067226,
+          "champions_value": 1.0101493828666956
         },
         "tackle_cap": {
           "n": 2,
-          "accuracy": 0.5,
-          "champions_value": 0.9359901623141157
+          "accuracy": 0.0,
+          "champions_value": 0.0
         }
       },
       {
         "week": "2026-wk8",
         "new_rule": {
-          "n": 223,
-          "accuracy": 0.6636771300448431,
-          "champions_value": 1.1348774836818571
+          "n": 216,
+          "accuracy": 0.6620370370370371,
+          "champions_value": 1.1219635347514811
         },
         "old_rule": {
           "n": 142,
@@ -878,19 +898,24 @@
           "champions_value": 1.1733913034828778
         },
         "moved_your_way": {
-          "n": 44,
-          "accuracy": 0.5454545454545454,
-          "champions_value": 0.9320720639602427
+          "n": 27,
+          "accuracy": 0.5555555555555556,
+          "champions_value": 0.9450034009141777
+        },
+        "line_jump": {
+          "n": 39,
+          "accuracy": 0.6666666666666666,
+          "champions_value": 1.1572678365842732
         },
         "workload_flux": {
-          "n": 17,
-          "accuracy": 0.6470588235294118,
-          "champions_value": 1.0824450935938539
+          "n": 14,
+          "accuracy": 0.5714285714285714,
+          "champions_value": 0.9720926400033745
         },
         "priced_out": {
           "n": 25,
-          "accuracy": 0.56,
-          "champions_value": 0.7697583094871286
+          "accuracy": 0.6,
+          "champions_value": 0.8289128877453809
         },
         "flat_lean": {
           "n": 29,
@@ -898,9 +923,9 @@
           "champions_value": 1.2910209135367112
         },
         "before_prices": {
-          "n": 227,
-          "accuracy": 0.6431718061674009,
-          "champions_value": 1.0638672182676088
+          "n": 241,
+          "accuracy": 0.6556016597510373,
+          "champions_value": 1.0913097013826423
         },
         "tackle_cap": {
           "n": 8,
@@ -911,9 +936,9 @@
       {
         "week": "2026-wk9",
         "new_rule": {
-          "n": 244,
-          "accuracy": 0.6680327868852459,
-          "champions_value": 1.155401856196583
+          "n": 227,
+          "accuracy": 0.6563876651982379,
+          "champions_value": 1.1391624268804328
         },
         "old_rule": {
           "n": 84,
@@ -926,19 +951,24 @@
           "champions_value": 1.137081798748789
         },
         "moved_your_way": {
-          "n": 58,
-          "accuracy": 0.603448275862069,
-          "champions_value": 1.0302460137471512
+          "n": 46,
+          "accuracy": 0.6086956521739131,
+          "champions_value": 1.0308371654286128
+        },
+        "line_jump": {
+          "n": 41,
+          "accuracy": 0.7073170731707317,
+          "champions_value": 1.3010263256166208
         },
         "workload_flux": {
-          "n": 27,
-          "accuracy": 0.8148148148148148,
-          "champions_value": 1.404765235273102
+          "n": 24,
+          "accuracy": 0.7916666666666666,
+          "champions_value": 1.3487172529345308
         },
         "priced_out": {
-          "n": 18,
-          "accuracy": 0.6666666666666666,
-          "champions_value": 0.9443100748680189
+          "n": 19,
+          "accuracy": 0.6842105263157895,
+          "champions_value": 0.9724445160042444
         },
         "flat_lean": {
           "n": 31,
@@ -946,9 +976,9 @@
           "champions_value": 1.2681157037804152
         },
         "before_prices": {
-          "n": 235,
-          "accuracy": 0.6638297872340425,
-          "champions_value": 1.1173534509079677
+          "n": 246,
+          "accuracy": 0.6585365853658537,
+          "champions_value": 1.1261802944761394
         },
         "tackle_cap": {
           "n": 4,
@@ -959,9 +989,9 @@
       {
         "week": "2026-wk10",
         "new_rule": {
-          "n": 221,
-          "accuracy": 0.5429864253393665,
-          "champions_value": 0.9584714213528751
+          "n": 208,
+          "accuracy": 0.5865384615384616,
+          "champions_value": 1.026822705159377
         },
         "old_rule": {
           "n": 74,
@@ -974,29 +1004,34 @@
           "champions_value": 1.0133447211830509
         },
         "moved_your_way": {
+          "n": 33,
+          "accuracy": 0.5757575757575758,
+          "champions_value": 1.0410626063416357
+        },
+        "line_jump": {
           "n": 42,
-          "accuracy": 0.5238095238095238,
-          "champions_value": 0.9303742213402308
+          "accuracy": 0.6428571428571429,
+          "champions_value": 1.1575078340617897
         },
         "workload_flux": {
-          "n": 28,
-          "accuracy": 0.42857142857142855,
-          "champions_value": 0.805671532022689
+          "n": 27,
+          "accuracy": 0.4074074074074074,
+          "champions_value": 0.7764974386557904
         },
         "priced_out": {
-          "n": 20,
-          "accuracy": 0.7,
-          "champions_value": 0.9724937786443665
+          "n": 23,
+          "accuracy": 0.7391304347826086,
+          "champions_value": 1.031216987523465
         },
         "flat_lean": {
-          "n": 27,
-          "accuracy": 0.48148148148148145,
-          "champions_value": 0.9013238600061856
+          "n": 28,
+          "accuracy": 0.4642857142857143,
+          "champions_value": 0.8691337221488217
         },
         "before_prices": {
-          "n": 224,
-          "accuracy": 0.5714285714285714,
-          "champions_value": 0.983264135489059
+          "n": 231,
+          "accuracy": 0.6017316017316018,
+          "champions_value": 1.0272699108866958
         },
         "tackle_cap": {
           "n": 10,
@@ -1007,9 +1042,9 @@
       {
         "week": "2026-wk11",
         "new_rule": {
-          "n": 178,
-          "accuracy": 0.5842696629213483,
-          "champions_value": 0.9960226347935727
+          "n": 161,
+          "accuracy": 0.6459627329192547,
+          "champions_value": 1.0869485756719564
         },
         "old_rule": {
           "n": 83,
@@ -1022,9 +1057,14 @@
           "champions_value": 1.0290275844481387
         },
         "moved_your_way": {
-          "n": 36,
-          "accuracy": 0.6666666666666666,
-          "champions_value": 1.1055695564274965
+          "n": 33,
+          "accuracy": 0.6363636363636364,
+          "champions_value": 1.0483089817918096
+        },
+        "line_jump": {
+          "n": 23,
+          "accuracy": 0.782608695652174,
+          "champions_value": 1.3214479291580195
         },
         "workload_flux": {
           "n": 15,
@@ -1042,9 +1082,9 @@
           "champions_value": 0.8236713428364217
         },
         "before_prices": {
-          "n": 178,
-          "accuracy": 0.5955056179775281,
-          "champions_value": 0.9882765093123524
+          "n": 176,
+          "accuracy": 0.6477272727272727,
+          "champions_value": 1.075239225058391
         },
         "tackle_cap": {
           "n": 10,
@@ -1055,9 +1095,9 @@
       {
         "week": "2026-wk12",
         "new_rule": {
-          "n": 193,
-          "accuracy": 0.533678756476684,
-          "champions_value": 0.9180645325388879
+          "n": 188,
+          "accuracy": 0.5531914893617021,
+          "champions_value": 0.9689558535654305
         },
         "old_rule": {
           "n": 88,
@@ -1070,9 +1110,14 @@
           "champions_value": 0.9426460923572384
         },
         "moved_your_way": {
-          "n": 46,
-          "accuracy": 0.5869565217391305,
-          "champions_value": 1.0921407162221293
+          "n": 32,
+          "accuracy": 0.5,
+          "champions_value": 0.967189834391253
+        },
+        "line_jump": {
+          "n": 32,
+          "accuracy": 0.5,
+          "champions_value": 0.8731451085587395
         },
         "workload_flux": {
           "n": 20,
@@ -1080,19 +1125,19 @@
           "champions_value": 0.6254616614051974
         },
         "priced_out": {
-          "n": 19,
-          "accuracy": 0.5789473684210527,
-          "champions_value": 0.8128335620096268
+          "n": 18,
+          "accuracy": 0.5555555555555556,
+          "champions_value": 0.7831117691361436
         },
         "flat_lean": {
-          "n": 17,
-          "accuracy": 0.35294117647058826,
-          "champions_value": 0.6606989381040816
+          "n": 16,
+          "accuracy": 0.375,
+          "champions_value": 0.7019926217355867
         },
         "before_prices": {
-          "n": 202,
-          "accuracy": 0.5445544554455446,
-          "champions_value": 0.9186770494851841
+          "n": 206,
+          "accuracy": 0.5533980582524272,
+          "champions_value": 0.9500564551488929
         },
         "tackle_cap": {
           "n": 7,
@@ -1102,11 +1147,11 @@
       }
     ],
     "new_rule": {
-      "n": 1863,
-      "hits": 1127,
-      "accuracy": 0.6049382716049383,
-      "champions_value": 1.0562680112207998,
-      "priced_n": 1804
+      "n": 1759,
+      "hits": 1080,
+      "accuracy": 0.6139852188743604,
+      "champions_value": 1.0602865762308233,
+      "priced_n": 1702
     },
     "old_rule": {
       "n": 841,
@@ -1123,46 +1168,53 @@
       "priced_n": 988
     },
     "moved_your_way": {
-      "n": 409,
-      "hits": 242,
-      "accuracy": 0.5916870415647921,
-      "champions_value": 1.0297787461733376,
-      "priced_n": 395
+      "n": 313,
+      "hits": 184,
+      "accuracy": 0.5878594249201278,
+      "champions_value": 1.0253880345826654,
+      "priced_n": 303
+    },
+    "line_jump": {
+      "n": 327,
+      "hits": 205,
+      "accuracy": 0.6269113149847095,
+      "champions_value": 1.0910887202449124,
+      "priced_n": 319
     },
     "workload_flux": {
-      "n": 176,
-      "hits": 103,
-      "accuracy": 0.5852272727272727,
-      "champions_value": 1.0242889932890498,
-      "priced_n": 166
+      "n": 167,
+      "hits": 95,
+      "accuracy": 0.5688622754491018,
+      "champions_value": 0.995965073351568,
+      "priced_n": 157
     },
     "priced_out": {
-      "n": 152,
-      "hits": 98,
-      "accuracy": 0.6447368421052632,
-      "champions_value": 0.9011368444279453,
-      "priced_n": 152
+      "n": 162,
+      "hits": 107,
+      "accuracy": 0.6604938271604939,
+      "champions_value": 0.9248969455755779,
+      "priced_n": 162
     },
     "flat_lean": {
-      "n": 256,
-      "hits": 150,
-      "accuracy": 0.5859375,
-      "champions_value": 1.0968634714618546,
-      "priced_n": 256
+      "n": 253,
+      "hits": 146,
+      "accuracy": 0.5770750988142292,
+      "champions_value": 1.0802732308131298,
+      "priced_n": 253
     },
     "before_prices": {
-      "n": 1807,
-      "hits": 1096,
-      "accuracy": 0.606530160486995,
-      "champions_value": 1.0294177321505984,
-      "priced_n": 1747
+      "n": 1921,
+      "hits": 1187,
+      "accuracy": 0.6179073399271213,
+      "champions_value": 1.0485198808627174,
+      "priced_n": 1864
     },
     "tackle_cap": {
-      "n": 48,
+      "n": 49,
       "hits": 21,
-      "accuracy": 0.4375,
-      "champions_value": 0.7810539184246728,
-      "priced_n": 47
+      "accuracy": 0.42857142857142855,
+      "champions_value": 0.7647819617908254,
+      "priced_n": 48
     }
   }
 }

@@ -198,7 +198,11 @@ def pick_rule_check(g: pd.DataFrame) -> dict:
     with a known price (above 1.00 makes money in a 3-pick Champions entry). Prices exist
     from 2026 wk 4; both price paths were found on wks 4-10, so read them on wks 11+.
     2026-11-23: `new_rule` also drops tackle-type Unders at model 70%+ (pick_rules
-    TACKLE_UNDER_MAX_PROB); `tackle_cap` is the picks that drops."""
+    TACKLE_UNDER_MAX_PROB); `tackle_cap` is the picks that drops.
+    2026-12-02: `line_jump`, the picks only proven because the line is 30%+ above the
+    player's previous-game line (models/line_jump.py). workload_flux and flat_lean were
+    retired from the rule that day; their rows now hold the picks each WOULD add if it
+    were switched back on. `before_prices` is the rule without the 0.80x price floor."""
     import pick_rules as R
     d = g[g["gated"] & (g["choice"] == "over") & g["model_prob_over"].notna()].copy()
     d = d[~d["stat_name"].str.startswith("period_") & (d["stat_name"] != "receiving_long")]
@@ -218,34 +222,44 @@ def pick_rule_check(g: pd.DataFrame) -> dict:
     # Champions value per pick in a 3-pick entry (hit x 2 x multiplier x 0.82^(1/3));
     # over 1.00 makes money. Only where the price is known.
     d["value"] = d["hit"] * 2 * d["mult"] * PX.K3
+    d["line_jump"] = _line_jump_flags(d)
     wk = d["season"] * 100 + d["week"]
-    rules = ("new_rule", "old_rule", "model_only", "moved_your_way", "workload_flux", "priced_out",
+    rules = ("new_rule", "old_rule", "model_only", "moved_your_way", "line_jump", "workload_flux", "priced_out",
              "flat_lean", "before_prices", "tackle_cap")
     out = {"weeks": [], **{k: {"n": 0, "hits": 0} for k in rules}}
+
+    def proven(rec, x, moved=True, jump=True, flux=False, flat=False, prices=True, cap=True):
+        old = R.USE_WORKLOAD_FLUX, R.USE_FLAT_LEAN
+        R.USE_WORKLOAD_FLUX, R.USE_FLAT_LEAN = flux, flat
+        try:
+            return np.array([R.is_proven_pick(rec.get(s), sd, p, m and moved, f, mu if prices else None, fl,
+                                              stat_name=s if cap else None, line_jump=j and jump)
+                             for s, sd, p, m, f, mu, fl, j in zip(
+                                 x["stat_name"], x["side"], x["side_prob"], x["moved_your_way"],
+                                 x["workload_flux"], x["mult"], x["flat_lean"], x["line_jump"])], bool)
+        finally:
+            R.USE_WORKLOAD_FLUX, R.USE_FLAT_LEAN = old
+
     for w in sorted(wk.unique())[1:]:
         rec = track_record(g[(g["season"] * 100 + g["week"]) < w])["by_stat"]
         x = d[wk == w]
-        base = np.array([R.is_proven_pick(rec.get(s), sd, p)
-                         for s, sd, p in zip(x["stat_name"], x["side"], x["side_prob"])], bool)
-        moved = np.array([R.is_proven_pick(rec.get(s), sd, p, m)
-                          for s, sd, p, m in zip(x["stat_name"], x["side"], x["side_prob"], x["moved_your_way"])], bool)
-        before = np.array([R.is_proven_pick(rec.get(s), sd, p, m, f)
-                           for s, sd, p, m, f in zip(x["stat_name"], x["side"], x["side_prob"],
-                                                     x["moved_your_way"], x["workload_flux"])], bool)
-        new = np.array([R.is_proven_pick(rec.get(s), sd, p, m, f, mu, fl, stat_name=s)
-                        for s, sd, p, m, f, mu, fl in zip(x["stat_name"], x["side"], x["side_prob"],
-                                                          x["moved_your_way"], x["workload_flux"],
-                                                          x["mult"], x["flat_lean"])], bool)
-        uncapped = np.array([R.is_proven_pick(rec.get(s), sd, p, m, f, mu, fl)
-                             for s, sd, p, m, f, mu, fl in zip(x["stat_name"], x["side"], x["side_prob"],
-                                                               x["moved_your_way"], x["workload_flux"],
-                                                               x["mult"], x["flat_lean"])], bool)
+        new = proven(rec, x)
+        base = proven(rec, x, moved=False, jump=False, prices=False, cap=False)
+        no_moved = proven(rec, x, moved=False)
+        no_jump = proven(rec, x, jump=False)
+        with_flux = proven(rec, x, flux=True)
+        with_flat = proven(rec, x, flat=True)
+        no_prices = proven(rec, x, prices=False)
+        uncapped = proven(rec, x, cap=False)
         old = np.array([rec.get(s, {}).get(f"{sd}_verdict") == "trusted"
                         for s, sd in zip(x["stat_name"], x["side"])], bool)
         row = {"week": f"{w // 100}-wk{w % 100}"}
+        # workload_flux / flat_lean were retired 2026-12-02: their rows are the picks each
+        # WOULD add, so they can be re-checked. priced_out = picks the 0.80x floor drops.
         for k, m in (("new_rule", new), ("old_rule", old), ("model_only", base & new),
-                     ("moved_your_way", moved & ~base & new), ("workload_flux", before & ~moved & new),
-                     ("priced_out", before & ~uncapped), ("flat_lean", uncapped & ~before), ("before_prices", before),
+                     ("moved_your_way", new & ~no_moved), ("line_jump", new & ~no_jump),
+                     ("workload_flux", with_flux & ~new), ("priced_out", no_prices & ~new),
+                     ("flat_lean", with_flat & ~new), ("before_prices", no_prices),
                      ("tackle_cap", uncapped & ~new)):
             n, h = int(m.sum()), int(x.loc[m, "hit"].sum())
             v = x.loc[m, "value"].dropna()
@@ -262,6 +276,19 @@ def pick_rule_check(g: pd.DataFrame) -> dict:
         out[k]["champions_value"] = vs / pr if pr else None
         out[k]["priced_n"] = pr
     return out
+
+
+def _line_jump_flags(d: pd.DataFrame) -> np.ndarray:
+    """models/line_jump.line_jumped for each graded pick (previous-game closing line from
+    underdog_line_history.csv)."""
+    import line_jump as LJ
+    from utils import normalize_name
+    path = os.path.join(B.RAW, "underdog_line_history.csv")
+    if d.empty or not os.path.exists(path):
+        return np.zeros(len(d), bool)
+    keys = d.assign(_k=d["full_name"].apply(normalize_name)).rename(columns={"_team": "team"})
+    last = LJ.previous_lines(keys, pd.read_csv(path), B.SCHEDULES, normalize_name)
+    return LJ.line_jumped(d["stat_name"], d["stat_value"], last.to_numpy(), d["side"] == "under")
 
 
 def refit_real_line_shift(g: pd.DataFrame) -> None:

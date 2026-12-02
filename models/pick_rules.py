@@ -47,6 +47,19 @@ walk-forward wks 5-11 those picks hit 45% (n=40, Champions value 0.79), 43% on w
 (n=21) where the pattern was first visible and 47% on wks 10-11 (n=19) after it. Dropping
 them moves the rule from 1710 picks at 61.3% (value 1.072) to 1670 at 61.7% (1.079).
 Tackle Unders under 70% stay proven (62%).
+
+Changed 2026-12-02 (weeks 10-12 review, real closing lines):
+  added    line jumped   an Under on a volume stat whose line is 30%+ above the player's
+                         line in his previous game (models/line_jump.py) is proven whenever
+                         the model is on the Under. Underdog overshoots big weekly resets:
+                         those props went Over 37% against a 46% price, every week 5-12.
+  retired  workload flux and flat-price lean. Both were found on weeks 4-9/4-10 and both
+           failed the kill bar set when they were added, on the weeks after: flux-only
+           picks hit 43% / 47% / 45% in weeks 10-12 (bar: 57%), flat-lean picks had
+           Champions value 0.90 / 0.82 / 0.66 (bar: 1.00). They are still graded on their
+           own in pick_rule_check (`workload_flux`, `flat_lean`) but no longer prove a pick.
+  Walk-forward weeks 5-12: 1734 picks at 60.1% (Champions value 1.048) -> 1641 at 61.4%
+  (1.059); weeks 10-12 only: 592 at 55.2% (0.957) -> 551 at 59.5% (1.030).
 """
 from price_rules import flat_price_lean, priced_out  # noqa: E402
 
@@ -58,6 +71,10 @@ MOVED_YOUR_WAY_SIDE_PROB = 0.55  # bar for an Under whose line was raised 10%+ s
 WORKLOAD_FLUX_SIDE_PROB = 0.55   # bar for a catch pick on a player off a snap dip / missed game
 TACKLE_STATS = ("tackles", "tackles_and_assists", "assists")
 TACKLE_UNDER_MAX_PROB = 0.70     # tackle Unders the model puts at 70%+ hit 45% (2026-11-23)
+# Retired 2026-12-02 (failed their kill bars on weeks 10-12); kept switchable so the track
+# record can keep grading them.
+USE_WORKLOAD_FLUX = False
+USE_FLAT_LEAN = False
 
 
 def side_of(choice) -> str:
@@ -66,14 +83,17 @@ def side_of(choice) -> str:
 
 def is_proven_pick(rec_row: dict | None, side: str, model_side_prob, moved_your_way: bool = False,
                    workload_flux: bool = False, payout_multiplier=None, flat_lean: bool = False,
-                   stat_name: str | None = None) -> bool:
+                   stat_name: str | None = None, line_jump: bool = False) -> bool:
     """rec_row: the stat's entry in the track record's by_stat (None if never graded).
     moved_your_way: line_moves.moved_your_way for this pick (an Under on a raised line).
     workload_flux: role_flux.flag for this pick (a catch prop, player's last game disrupted).
     payout_multiplier: this side's Underdog multiplier; under 0.80x it is never proven
     (price_rules.priced_out). flat_lean: price_rules.flat_price_lean for this pick (an
     Under at 1.00x that Underdog's own price leans to); proven when the model is on it.
-    stat_name: when given, a tackle-type Under at TACKLE_UNDER_MAX_PROB+ is never proven."""
+    stat_name: when given, a tackle-type Under at TACKLE_UNDER_MAX_PROB+ is never proven.
+    line_jump: line_jump.line_jumped for this pick (an Under on a line 30%+ above the
+    player's previous-game line); proven when the model is on it (2026-12-02).
+    workload_flux / flat_lean only count while USE_WORKLOAD_FLUX / USE_FLAT_LEAN are on."""
     if not rec_row or model_side_prob is None:
         return False
     try:
@@ -86,11 +106,13 @@ def is_proven_pick(rec_row: dict | None, side: str, model_side_prob, moved_your_
         return False
     if side == "under" and stat_name in TACKLE_STATS and p >= TACKLE_UNDER_MAX_PROB:
         return False
-    if flat_lean and side == "under" and p > 0.5:
+    if line_jump and side == "under" and p > 0.5:
+        return True
+    if USE_FLAT_LEAN and flat_lean and side == "under" and p > 0.5:
         return True
     if moved_your_way and side == "under" and p >= MOVED_YOUR_WAY_SIDE_PROB:
         return True
-    if workload_flux and p >= WORKLOAD_FLUX_SIDE_PROB:
+    if USE_WORKLOAD_FLUX and workload_flux and p >= WORKLOAD_FLUX_SIDE_PROB:
         return True
     if not p >= CONFIDENT_SIDE_PROB:
         return False
@@ -121,12 +143,12 @@ def annotate(c, by_stat: dict, chance_col: str = "blend_prob"):
 
       verdict "trusted"  = proven pick (is_proven_pick: model 60%+ on a balanced stat whose
                            side has held up on real lines; or, from 55%, an Under whose
-                           line was raised 10%+ since it opened or a catch pick on a
-                           player whose last game was disrupted: columns moved_your_way
-                           and workload_flux, when the frame has them)
-                           Also proven: an Under at 1.00x that Underdog's price leans to
-                           (flat_lean, from payout_multiplier + market_prob). Never proven:
-                           a pick priced under 0.80x (priced_out).
+                           line was raised 10%+ since it opened: column moved_your_way,
+                           when the frame has it)
+                           Also proven: an Under the model is on whose line is 30%+ above
+                           the player's previous-game line (column line_jump). Never
+                           proven: a pick priced under 0.80x (priced_out). workload_flux
+                           and flat_lean are still computed but retired (2026-12-02).
       verdict "avoid"    = the side (or stat) loses on real lines (PR #15: assists Unders,
                            receptions Overs, ...)
       skip_unless_sure   = quarter / half / longest-catch line under NEAR_CERTAIN.
@@ -147,13 +169,15 @@ def annotate(c, by_stat: dict, chance_col: str = "blend_prob"):
     raw = [side_verdict(s, ch) for s, ch in zip(c["stat_name"], c["choice"])]
     moved = c["moved_your_way"] if "moved_your_way" in c.columns else [False] * len(c)
     flux = c["workload_flux"] if "workload_flux" in c.columns else [False] * len(c)
+    jumped = c["line_jump"] if "line_jump" in c.columns else [False] * len(c)
     mult = c["payout_multiplier"] if "payout_multiplier" in c.columns else [None] * len(c)
     fair = c["market_prob"] if "market_prob" in c.columns else [None] * len(c)
     c["priced_out"] = [priced_out(m) for m in mult]
     c["flat_lean"] = [flat_price_lean(ch, m, f) for ch, m, f in zip(c["choice"], mult, fair)]
-    proven = [is_proven_pick(by_stat.get(s), side_of(ch), p, bool(m), bool(f), mu, bool(fl), stat_name=s)
-              for s, ch, p, m, f, mu, fl in zip(c["stat_name"], c["choice"], c["model_prob"], moved, flux,
-                                               mult, c["flat_lean"])]
+    proven = [is_proven_pick(by_stat.get(s), side_of(ch), p, bool(m), bool(f), mu, bool(fl), stat_name=s,
+                             line_jump=bool(j))
+              for s, ch, p, m, f, mu, fl, j in zip(c["stat_name"], c["choice"], c["model_prob"], moved, flux,
+                                                  mult, c["flat_lean"], jumped)]
     c["verdict"] = np.where(proven, "trusted", np.where(np.array(raw) == "avoid", "avoid", "unproven"))
     c["record"] = [record(s, ch) for s, ch in zip(c["stat_name"], c["choice"])]
     c["skip_unless_sure"] = c["stat_name"].map(near_certain_only) & (c[chance_col].astype(float) < NEAR_CERTAIN)
