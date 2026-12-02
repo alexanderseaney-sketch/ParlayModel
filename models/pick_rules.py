@@ -58,8 +58,10 @@ Changed 2026-12-02 (weeks 10-12 review, real closing lines):
            picks hit 43% / 47% / 45% in weeks 10-12 (bar: 57%), flat-lean picks had
            Champions value 0.90 / 0.82 / 0.66 (bar: 1.00). They are still graded on their
            own in pick_rule_check (`workload_flux`, `flat_lean`) but no longer prove a pick.
-  Walk-forward weeks 5-12: 1734 picks at 60.1% (Champions value 1.048) -> 1641 at 61.4%
-  (1.059); weeks 10-12 only: 592 at 55.2% (0.957) -> 551 at 59.5% (1.030).
+  Walk-forward weeks 4-12: 1863 picks at 60.5% (Champions value 1.056) -> 1759 at 61.4%
+  (1.060); weeks 10-12 only, the weeks neither retired path was found on: 592 at 55.2%
+  (0.96) -> 557 at 59.2% (1.02). Weeks 4-9 look a little worse only because the two
+  retired paths were found on those weeks.
 """
 from price_rules import flat_price_lean, priced_out  # noqa: E402
 
