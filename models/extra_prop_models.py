@@ -105,9 +105,19 @@ FALLBACK_STATS = {
 }
 STATS.update(FALLBACK_STATS)
 
-N_GAMES = 12        # games of form
-DECAY = 0.85        # weight per game further back
-LAST_SEASON = 0.6   # extra weight factor on last season's games
+# How far back form looks (re-tested 2026-12-02 on real Underdog closing lines, 2026 wks
+# 4-12, 17,630 form-model props, spreads refitted each week): a long, slowly fading window
+# beat the old 12 games / 0.85 / 0.6 on log loss in 7 of 9 weeks (.6095 -> .6062) and
+# nearly doubled what the model knows beyond Underdog's own price (correlation of model-vs-
+# price gap with the result .025 -> .043). Walk-forward proven picks: 1759 at 61.4%
+# (Champions value 1.060) -> 1991 at 61.4% (1.061). Short windows were worse: last 3 games
+# .637, last 5 .621, last 8 .614, this season only .625; flat 2 / 3 / 5 seasons .608 /
+# .609 / .610; a recent-games slope (trend) term made it worse at every size (.631-.684).
+# Rushing props alone liked the old window; per-stat windows chosen walk-forward were no
+# better than one window for all (.6053 vs .6061).
+N_GAMES = 51        # games of form (about three seasons)
+DECAY = 0.97        # weight per game further back
+LAST_SEASON = 0.8   # extra weight factor on earlier seasons' games
 MIN_GAMES = 2       # fewer real games than this -> no prediction
 # Spreads are fitted on every game from FIT_FROM_SEASON up to (not including) the week
 # being predicted, so 2026 games count as soon as they are played (2026-10-23; before,
