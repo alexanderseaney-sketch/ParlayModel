@@ -268,9 +268,11 @@ def page_picks():
                      else '<span class="ph-tag ph-warn">Not graded yet</span>')
         if r.get("moved_your_way") and pd.notna(r.get("open_line")):
             tags += f'<span class="ph-tag ph-good">Line raised from {r["open_line"]:g}</span>'
+        if r.get("line_jump") and pd.notna(r.get("last_line")):
+            tags += f'<span class="ph-tag ph-good">Line up from {r["last_line"]:g} last game</span>'
         if r.get("workload_flux"):
-            tags += ('<span class="ph-tag ph-good">Back from a missed game</span>' if r.get("flux_kind") == "returning"
-                     else '<span class="ph-tag ph-good">Snaps dipped last game</span>')
+            tags += ('<span class="ph-tag ph-lean">Back from a missed game</span>' if r.get("flux_kind") == "returning"
+                     else '<span class="ph-tag ph-lean">Snaps dipped last game</span>')
         is_over = str(r["choice"]).lower() in ("over", "higher")
         if r.get("last5_n", 0) == 5 and pd.notna(r.get("last5_over")):
             against = r["last5_over"] <= 1 if is_over else r["last5_over"] >= 4
