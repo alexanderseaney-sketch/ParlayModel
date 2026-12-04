@@ -78,6 +78,7 @@ st.set_page_config(page_title="ParlayModel", page_icon="🏈", layout="wide")
 # defined there, so no page markup changes.
 from theme import inject_theme, stat_band  # noqa: E402
 from compare import page_compare  # noqa: E402
+from team_hub import page_team_hub  # noqa: E402
 from ev_finder import page_ev_finder  # noqa: E402
 from model_performance import page_model_performance  # noqa: E402
 from injuries import page_injuries  # noqa: E402
@@ -2218,7 +2219,8 @@ TABS = {
     "build": {"My parlay": page_build, "Weekly slip": page_weekly_bet_slip,
               "Advanced builder": page_parlay_builder},
     "my_bets": {"My bets": page_my_bets, "Full log": page_bet_log, "Bankroll": page_bankroll},
-    "research": {"Players": page_player, "Compare": page_compare, "Games": page_game_center,
+    "research": {"Players": page_player, "Compare": page_compare, "Team hub": page_team_hub,
+                 "Games": page_game_center,
                  "Depth charts": page_depth_charts, "Matchups": page_matchups, "Usage": page_usage,
                  "NFL stats": page_nfl_stats, "Data": _data_view},
     "news": {"This week": page_home, "Injuries": page_injuries,
