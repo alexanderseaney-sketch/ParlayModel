@@ -9393,7 +9393,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0034248,Elijah Campbell,DB,NYG,tackles,0.6493,21
 00-0034251,Daniel Ekuale,DT,PIT,tackles,1.1674,19
 00-0034264,Jalyn Holmes,DT,WAS,tackles,0.7864,22
-00-0034275,Foley Fatukasi,DT,LV,tackles,0.8537,28
+00-0034275,Folorunso Fatukasi,DT,LV,tackles,0.8537,28
 00-0034277,DeShon Elliott,SAF,PIT,tackles,3.7012,23
 00-0034278,Tremon Smith,CB,HOU,tackles,0.6121,38
 00-0034285,Zach Sieler,DE,MIA,tackles,1.7136,40
@@ -9490,7 +9490,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0035270,Amani Oruwariye,CB,BAL,tackles,2.8107,8
 00-0035272,Andrew Van Ginkel,OLB,MIN,tackles,1.9196,41
 00-0035276,Blake Cashman,LB,MIN,tackles,4.6304,38
-00-0035277,Mike Jackson,CB,CAR,tackles,2.6583,41
+00-0035277,Michael Jackson,CB,CAR,tackles,2.6583,41
 00-0035279,Charles Omenihu,DE,WAS,tackles,0.8331,32
 00-0035286,Cole Holcomb,LB,PIT,tackles,1.2175,19
 00-0035301,Donovan Wilson,SAF,DAL,tackles,2.4641,32
@@ -10575,7 +10575,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0034248,Elijah Campbell,DB,NYG,assists,0.4355,21
 00-0034251,Daniel Ekuale,DT,PIT,assists,1.5141,19
 00-0034264,Jalyn Holmes,DT,WAS,assists,1.1573,22
-00-0034275,Foley Fatukasi,DT,LV,assists,1.2151,28
+00-0034275,Folorunso Fatukasi,DT,LV,assists,1.2151,28
 00-0034277,DeShon Elliott,SAF,PIT,assists,2.2043,23
 00-0034278,Tremon Smith,CB,HOU,assists,0.3661,38
 00-0034285,Zach Sieler,DE,MIA,assists,1.3076,40
@@ -10672,7 +10672,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0035270,Amani Oruwariye,CB,BAL,assists,0.9036,8
 00-0035272,Andrew Van Ginkel,OLB,MIN,assists,1.7144,41
 00-0035276,Blake Cashman,LB,MIN,assists,4.8518,38
-00-0035277,Mike Jackson,CB,CAR,assists,0.9625,41
+00-0035277,Michael Jackson,CB,CAR,assists,0.9625,41
 00-0035279,Charles Omenihu,DE,WAS,assists,1.1396,32
 00-0035286,Cole Holcomb,LB,PIT,assists,0.8882,19
 00-0035301,Donovan Wilson,SAF,DAL,assists,2.1433,32
@@ -11757,7 +11757,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0034248,Elijah Campbell,DB,NYG,tackles_and_assists,1.0847,21
 00-0034251,Daniel Ekuale,DT,PIT,tackles_and_assists,2.6815,19
 00-0034264,Jalyn Holmes,DT,WAS,tackles_and_assists,1.9438,22
-00-0034275,Foley Fatukasi,DT,LV,tackles_and_assists,2.0688,28
+00-0034275,Folorunso Fatukasi,DT,LV,tackles_and_assists,2.0688,28
 00-0034277,DeShon Elliott,SAF,PIT,tackles_and_assists,5.9055,23
 00-0034278,Tremon Smith,CB,HOU,tackles_and_assists,0.9782,38
 00-0034285,Zach Sieler,DE,MIA,tackles_and_assists,3.0212,40
@@ -11854,7 +11854,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0035270,Amani Oruwariye,CB,BAL,tackles_and_assists,3.7143,8
 00-0035272,Andrew Van Ginkel,OLB,MIN,tackles_and_assists,3.634,41
 00-0035276,Blake Cashman,LB,MIN,tackles_and_assists,9.4822,38
-00-0035277,Mike Jackson,CB,CAR,tackles_and_assists,3.6208,41
+00-0035277,Michael Jackson,CB,CAR,tackles_and_assists,3.6208,41
 00-0035279,Charles Omenihu,DE,WAS,tackles_and_assists,1.9727,32
 00-0035286,Cole Holcomb,LB,PIT,tackles_and_assists,2.1057,19
 00-0035301,Donovan Wilson,SAF,DAL,tackles_and_assists,4.6073,32
@@ -12939,7 +12939,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0034248,Elijah Campbell,DB,NYG,sacks,0.0,21
 00-0034251,Daniel Ekuale,DT,PIT,sacks,0.0426,19
 00-0034264,Jalyn Holmes,DT,WAS,sacks,0.0792,22
-00-0034275,Foley Fatukasi,DT,LV,sacks,0.1157,28
+00-0034275,Folorunso Fatukasi,DT,LV,sacks,0.1157,28
 00-0034277,DeShon Elliott,SAF,PIT,sacks,0.0497,23
 00-0034278,Tremon Smith,CB,HOU,sacks,0.0,38
 00-0034285,Zach Sieler,DE,MIA,sacks,0.3985,40
@@ -13036,7 +13036,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0035270,Amani Oruwariye,CB,BAL,sacks,0.0,8
 00-0035272,Andrew Van Ginkel,OLB,MIN,sacks,0.7614,41
 00-0035276,Blake Cashman,LB,MIN,sacks,0.3864,38
-00-0035277,Mike Jackson,CB,CAR,sacks,0.0,41
+00-0035277,Michael Jackson,CB,CAR,sacks,0.0,41
 00-0035279,Charles Omenihu,DE,WAS,sacks,0.2107,32
 00-0035286,Cole Holcomb,LB,PIT,sacks,0.0,19
 00-0035301,Donovan Wilson,SAF,DAL,sacks,0.1207,32
@@ -14121,7 +14121,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0034248,Elijah Campbell,DB,NYG,defensive_ints,0.0,21
 00-0034251,Daniel Ekuale,DT,PIT,defensive_ints,0.0,19
 00-0034264,Jalyn Holmes,DT,WAS,defensive_ints,0.0,22
-00-0034275,Foley Fatukasi,DT,LV,defensive_ints,0.0,28
+00-0034275,Folorunso Fatukasi,DT,LV,defensive_ints,0.0,28
 00-0034277,DeShon Elliott,SAF,PIT,defensive_ints,0.0793,23
 00-0034278,Tremon Smith,CB,HOU,defensive_ints,0.0,38
 00-0034285,Zach Sieler,DE,MIA,defensive_ints,0.0128,40
@@ -14218,7 +14218,7 @@ player_id,player_display_name,position,team,stat_name,mu,n_prior
 00-0035270,Amani Oruwariye,CB,BAL,defensive_ints,0.1121,8
 00-0035272,Andrew Van Ginkel,OLB,MIN,defensive_ints,0.0858,41
 00-0035276,Blake Cashman,LB,MIN,defensive_ints,0.0,38
-00-0035277,Mike Jackson,CB,CAR,defensive_ints,0.1728,41
+00-0035277,Michael Jackson,CB,CAR,defensive_ints,0.1728,41
 00-0035279,Charles Omenihu,DE,WAS,defensive_ints,0.0,32
 00-0035286,Cole Holcomb,LB,PIT,defensive_ints,0.0,19
 00-0035301,Donovan Wilson,SAF,DAL,defensive_ints,0.0884,32
